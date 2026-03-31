@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ネクシオグループ 助成金・補助金ワンストップ支援</title>
+    <meta name="description" content="人事・労務の課題を一社ですべて解決。ネクシオグループは助成金・補助金の両方をワンストップで対応できる総合支援グループです。">
+    <style>
+        :root {
+            --navy: #08111e;
+            --navy2: #0b172a;
+            --navy3: #11203b;
+            --gold: #c9a55c;
+            --gold-light: #eadd9e;
+            --gold-dark: #967839;
+            --light: #f8f9fb;
+            --white: #ffffff;
+            --gray: #8895a7;
+            --text: #1a2540;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            color: var(--text);
+            background-color: var(--white);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+        }
+
+        * { box-sizing: border-box; }
+        h1, h2, h3, h4, p { margin: 0; padding: 0; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section { padding: 100px 0; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(8, 17, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 165, 92, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo { font-size: 22px; color: var(--gold-light); letter-spacing: 0.15em; }
+        
+        .nav-links { display: flex; gap: 40px; color: rgba(255,255,255,0.8); font-size: 13px; letter-spacing: 0.1em; }
+        .nav-links a { transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-actions { display: flex; gap: 20px; }
+        
+        .btn {
+            padding: 14px 28px;
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            color: var(--navy);
+            font-weight: bold;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--white));
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: var(--white);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201,165,92,0.05);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 1px solid var(--navy);
+            color: var(--navy);
+            transition: all 0.3s;
+        }
+        .btn-outline-dark:hover {
+            background: var(--navy);
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        #hero {
+            padding: 200px 0 120px;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+            text-align: center;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px; height: 1000px;
+            background: radial-gradient(circle, rgba(201,165,92,0.08) 0%, rgba(8,17,30,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+        #hero .container { position: relative; z-index: 1; }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            border: 1px solid rgba(201, 165, 92, 0.5);
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .hero-title span {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+            max-width: 650px;
+            margin: 0 auto 50px;
+            line-height: 2;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .btn-large { padding: 18px 40px; font-size: 14px; }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 50px;
+        }
+        .stat-item h4 { font-family: 'Times New Roman', serif; font-size: 36px; color: var(--gold); margin-bottom: 5px; }
+        .stat-item p { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+
+        /* Services Section */
+        #services { padding: 0; }
+        .svc-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 550px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .svc-block:nth-child(even) { direction: rtl; }
+        .svc-block:nth-child(even) > div { direction: ltr; }
+        .svc-block:last-child { border-bottom: none; }
+
+        .svc-text {
+            padding: 80px 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--white);
+        }
+        .svc-text.dark {
+            background: var(--navy2);
+            color: var(--white);
+        }
+        
+        .svc-tag {
+            display: inline-block;
+            padding: 4px 16px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .svc-title { font-size: 30px; margin-bottom: 24px; line-height: 1.4; color: var(--navy); }
+        .svc-text.dark .svc-title { color: var(--white); }
+        
+        .svc-desc { font-size: 14px; margin-bottom: 40px; line-height: 2; color: var(--gray); }
+        .svc-text.dark .svc-desc { color: rgba(255,255,255,0.6); }
+
+        .svc-details {
+            border-left: 2px solid var(--gold);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .svc-details p {
+            margin-bottom: 12px;
+            font-size: 13px;
+            display: flex;
+        }
+        .svc-details p:last-child { margin-bottom: 0; }
+        .svc-details strong { width: 80px; flex-shrink: 0; color: var(--navy); font-weight: bold; }
+        .svc-text.dark .svc-details strong { color: var(--gold-light); }
+
+        .svc-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .svc-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .svc-block:hover .svc-img img { transform: scale(1.03); }
+
+
+        /* Strengths Section */
+        #strengths { background: var(--navy); color: var(--white); text-align: center; }
+        #strengths h2 { font-size: 36px; margin-bottom: 30px; }
+        #strengths > p { color: rgba(255,255,255,0.6); max-width: 700px; margin: 0 auto 60px; font-size: 14px; }
+        #strengths > p strong { color: var(--gold-light); }
+
+        .str-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .str-card {
+            background: var(--navy2);
+            padding: 50px 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .str-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+        .str-card:hover { transform: translateY(-5px); background: var(--navy3); }
+        .str-card:hover::before { transform: scaleX(1); }
+        
+        .str-num { font-family: 'Times New Roman', serif; font-size: 48px; color: rgba(201,165,92,0.2); margin-bottom: 20px; line-height: 1; }
+        .str-title { font-size: 20px; margin-bottom: 20px; color: var(--white); line-height: 1.5; }
+        .str-sub { display: block; font-size: 12px; color: var(--gold); margin-top: 8px; }
+        .str-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; text-align: justify; }
+
+        .str-banner {
+            border: 1px solid var(--gold);
+            padding: 24px;
+            color: var(--gold-light);
+            font-size: 16px;
+            display: inline-block;
+            letter-spacing: 0.1em;
+            background: rgba(201,165,92,0.05);
+        }
+
+        /* Contact Section */
+        #contact { background: var(--white); padding: 120px 0; }
+        .contact-header { text-align: center; margin-bottom: 80px; }
+        .contact-header h2 { font-size: 36px; color: var(--navy); }
+        
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+        }
+        
+        .contact-info h3 { font-size: 24px; color: var(--navy); margin-bottom: 24px; }
+        .contact-info p { color: var(--gray); margin-bottom: 40px; font-size: 13px; line-height: 2; }
+        .info-list { list-style: none; padding: 0; margin: 0; }
+        .info-list li { margin-bottom: 20px; display: flex; flex-direction: column; color: var(--text); font-size: 14px; }
+        .info-list li strong { color: var(--gold-dark); font-size: 11px; margin-bottom: 4px; letter-spacing: 0.1em; }
+        
+        .contact-form {
+            background: var(--light);
+            padding: 50px;
+            border: 1px solid #eef0f5;
+        }
+        
+        .form-preview {
+            display: none;
+            background: var(--navy);
+            color: var(--gold-light);
+            padding: 20px;
+            margin-bottom: 40px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+        .form-row.full { grid-template-columns: 1fr; }
+        
+        .form-group label { display: block; font-size: 12px; margin-bottom: 10px; color: var(--navy); letter-spacing: 0.1em; }
+        .req { color: #b12a2a; margin-left: 8px; font-size: 10px; }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #d1d5db;
+            background: var(--white);
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-group textarea { resize: vertical; min-height: 150px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold);
+        }
+        
+        .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .checkbox-group label { display: flex; align-items: center; font-size: 13px; color: var(--text); cursor: pointer; letter-spacing: 0; }
+        .checkbox-group input[type="checkbox"] { width: auto; margin-right: 8px; cursor: pointer; transform: scale(1.1); }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 20px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .success-msg {
+            display: none;
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 24px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: #040912;
+            color: var(--white);
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .ft-logo { color: var(--gold); font-size: 26px; margin-bottom: 30px; }
+        .ft-corps { color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 50px; letter-spacing: 0.1em; line-height: 2; }
+        .ft-c { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            nav { padding: 15px 20px; }
+            section { padding: 60px 0; }
+            .hero-title { font-size: 32px; }
+            .hero-stats { flex-direction: column; gap: 30px; align-items: center; }
+            
+            .svc-block { grid-template-columns: 1fr; min-height: auto; }
+            .svc-block:nth-child(even) { direction: ltr; }
+            .svc-text { padding: 50px 30px; }
+            .svc-img { height: 300px; }
+
+            .str-grid { grid-template-columns: 1fr; gap: 20px; }
+            .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+            .form-row { grid-template-columns: 1fr; gap: 20px; }
+            .contact-form { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-logo serif">ネクシオグループ</div>
+        <div class="nav-links">
+            <a href="#services">サービス</a>
+            <a href="#strengths">グループの強み</a>
+            <a href="#contact">お問い合わせ</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-outline" onclick="dlHTML()">HTMLで保存</button>
+            <button class="btn btn-gold" onclick="document.getElementById('contact').scrollIntoView();">無料相談</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-badge">助成金 × 補助金 ワンストップ対応</div>
+            <h1 class="hero-title">貴社が活用できる「資金」を、<br><span>見逃していませんか？</span></h1>
+            <p class="hero-sub">知っている企業だけが恩恵を受けている、数々の助成金・補助金。<br>ネクシオグループが、貴社の状況に合わせた最適な「発見」から「受給」までを当グループで全方位でサポートいたします。</p>
+            <div class="hero-actions">
+                <button class="btn btn-gold btn-large" onclick="document.getElementById('services').scrollIntoView();">対応サービスを見る</button>
+                <button class="btn btn-outline btn-large" onclick="document.getElementById('contact').scrollIntoView();">無料相談はこちら</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <!-- 1 -->
+        <div class="svc-block">
+            <div class="svc-img">
+                <img src="./images/svc1.png" alt="工場で働く外国人女性作業員">
+            </div>
+            <div class="svc-text dark">
+                <span class="svc-tag">注目の助成金</span>
+                <h3 class="svc-title">人材確保等支援助成金<br>（外国人雇用管理コース）</h3>
+                <p class="svc-desc">外国人労働者が働きやすい環境を整備し、定着率を向上させる取り組みを支援します。就業規則の多言語化や、相談体制の整備などが対象となります。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 外国人労働者を雇用・管理改善計画を作成・実施する事業主</p>
+                    <p><strong>支給額</strong> 最大80万円</p>
+                    <p><strong>ポイント</strong> 行政書士・社労士が連携し、ビザ申請から助成金受給まで一元サポート</p>
+                </div>
+                <button class="btn btn-outline" onclick="gotoContact('人材確保等支援助成金（外国人雇用管理コース）')">この助成金について相談する</button>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="svc-block">
+            <div class="svc-text">
+                <span class="svc-tag">助成金（社労士対応）</span>
+                <h3 class="svc-title">キャリアアップ助成金<br>正社員化コース</h3>
+                <p class="svc-desc">有期雇用労働者、短時間労働者、派遣労働者などの非正規雇用労働者を正社員化し、賃金を規定以上アップさせた企業を助成します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 有期雇用労働者等を正規雇用労働者に転換した事業主</p>
+                    <p><strong>支給額</strong> 1人あたり最大80万円（中小企業）</p>
+                    <p><strong>ポイント</strong> 就業規則の整備・労務手続きも社労士が一括サポート</p>
+                </div>
+                <button class="btn btn-outline-dark" onclick="gotoContact('キャリアアップ助成金 正社員化コース')">この助成金について相談する</button>
+            </div>
+            <div class="svc-img">
+                <img src="./images/svc2.png" alt="オフィスで働くインド人エンジニア">
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="svc-block">
+            <div class="svc-img">
+                <img src="./images/svc3.png" alt="笑顔で働く中高年の女性スタッフ">
+            </div>
+            <div class="svc-text dark">
+                <span class="svc-tag">助成金（社労士対応）</span>
+                <h3 class="svc-title">65歳超雇用推進助成金</h3>
+                <p class="svc-desc">高齢者が意欲と能力のある限り年齢に関わりなく働くことができる生涯現役社会の実現に向け、65歳以上への定年引上げ等を行う事業主を支援します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 定年の引上げ・廃止、65歳以上継続雇用制度を導入した事業主</p>
+                    <p><strong>支給額</strong> 10万〜160万円（中小企業）</p>
+                    <p><strong>ポイント</strong> 就業規則改定と助成金申請をセットで対応</p>
+                </div>
+                <button class="btn btn-outline" onclick="gotoContact('65歳超雇用推進助成金')">この助成金について相談する</button>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="svc-block">
+            <div class="svc-text">
+                <span class="svc-tag">助成金（社労士対応）</span>
+                <h3 class="svc-title">業務改善助成金</h3>
+                <p class="svc-desc">事業場内最低賃金の引き上げを図るために、生産性向上に資する設備投資等を行う中小企業事業主を支援します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 最低賃金を引き上げ、生産性向上設備を導入した中小企業</p>
+                    <p><strong>支給額</strong> 上限30万〜600万円</p>
+                    <p><strong>ポイント</strong> 賃金引上げ計画と設備投資計画を同時立案</p>
+                </div>
+                <button class="btn btn-outline-dark" onclick="gotoContact('業務改善助成金')">この助成金について相談する</button>
+            </div>
+            <div class="svc-img">
+                <img src="./images/svc4.png" alt="建設現場で働くベトナム人男性作業員">
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="svc-block">
+            <div class="svc-img">
+                <img src="./images/svc5.png" alt="オフィスで働く妊産婦の女性社員">
+            </div>
+            <div class="svc-text dark">
+                <span class="svc-tag">助成金（社労士対応）</span>
+                <h3 class="svc-title">両立支援等助成金</h3>
+                <p class="svc-desc">労働者の仕事と育児や介護の両立を支援するため、育児休業の取得促進や職場復帰支援などに取り組む事業主を支援します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 育休取得・職場復帰・介護支援プランを整備した中小企業</p>
+                    <p><strong>支給額</strong> 20万〜110万円</p>
+                    <p><strong>ポイント</strong> 産休・育休手続きの実務支援も社労士が対応</p>
+                </div>
+                <button class="btn btn-outline" onclick="gotoContact('両立支援等助成金')">この助成金について相談する</button>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="svc-block">
+            <div class="svc-text">
+                <span class="svc-tag">助成金（社労士対応）</span>
+                <h3 class="svc-title">働き方改革推進支援助成金</h3>
+                <p class="svc-desc">労働時間の短縮や年次有給休暇の取得促進など、働き方改革に取り組む中小企業等に対して、その実施に要した費用の一部を助成します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 労働時間短縮・年休取得促進等を実施する中小企業</p>
+                    <p><strong>支給額</strong> 上限50万〜200万円</p>
+                    <p><strong>ポイント</strong> 就業規則・36協定の整備から申請まで一貫サポート</p>
+                </div>
+                <button class="btn btn-outline-dark" onclick="gotoContact('働き方改革推進支援助成金')">この助成金について相談する</button>
+            </div>
+            <div class="svc-img">
+                <img src="./images/svc6.png" alt="建設現場で働くベトナム人男性作業員（働き方改革）">
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="svc-block">
+            <div class="svc-img">
+                <img src="./images/svc7.png" alt="最新設備が導入された生産工場">
+            </div>
+            <div class="svc-text dark">
+                <span class="svc-tag">補助金（行政書士対応）</span>
+                <h3 class="svc-title">ものづくり・商業・サービス補助金</h3>
+                <p class="svc-desc">中小企業・小規模事業者等が取り組む、革新的サービス開発・試作品開発・生産プロセスの改善を行うための設備投資等を支援します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 革 ইউনিক製品・サービス開発または生産プロセス改善を行う中小企業</p>
+                    <p><strong>補助額</strong> 上限750万〜8,000万円、補助率1/2〜2/3</p>
+                    <p><strong>ポイント</strong> 認定支援機関として事業計画策定から申請・採択後フォローまで伴走支援</p>
+                </div>
+                <button class="btn btn-outline" onclick="gotoContact('ものづくり・商業・サービス補助金')">この補助金について相談する</button>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="svc-block">
+            <div class="svc-text">
+                <span class="svc-tag">補助金（行政書士対応）</span>
+                <h3 class="svc-title">中小企業省力化投資補助金</h3>
+                <p class="svc-desc">IoT、ロボット等の人手不足解消に効果がある汎用製品を導入・活用して生産性向上を図る中小企業等に対して、その導入費用を助成します。</p>
+                <div class="svc-details">
+                    <p><strong>対象</strong> 省力化製品を導入する中小企業・小規模事業者</p>
+                    <p><strong>補助額</strong> 上限200万〜1,000万円、補助率1/2</p>
+                    <p><strong>ポイント</strong> カタログ製品選定から申請代行まで対応</p>
+                </div>
+                <button class="btn btn-outline-dark" onclick="gotoContact('中小企業省力化投資補助金')">この補助金について相談する</button>
+            </div>
+            <div class="svc-img">
+                <img src="./images/svc8.png" alt="自動化されたロボットアーム・IoT機器">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Strengths Section -->
+    <section id="strengths">
+        <div class="container">
+            <h2>なぜネクシオグループが選ばれるのか</h2>
+            <p>社労士だけでは助成金のみ、行政書士だけでは補助金のみの対応となります。<br>ネクシオグループは<strong>両方をワンストップで対応</strong>できる唯一の総合支援グループです。</p>
+            
+            <div class="str-grid">
+                <div class="str-card">
+                    <div class="str-num">01</div>
+                    <div class="str-title serif">社会保険労務士法人<br>キャリアデザイン</div>
+                    <div class="str-desc">企業の労務管理や就業規則の作成から、厚生労働省管轄の「助成金」の申請代行まで専門的かつ確実にサポートいたします。</div>
+                </div>
+                <div class="str-card">
+                    <div class="str-num">02</div>
+                    <div class="str-title serif">行政書士<br>キャリア法務事務所</div>
+                    <div class="str-desc">許認可申請や契約書作成などの各種法務サポートに加え、経済産業省管轄の「補助金」の申請を高品質に伴走支援いたします。</div>
+                </div>
+                <div class="str-card">
+                    <div class="str-num">03</div>
+                    <div class="str-title serif">株式会社ネクシオ<span class="str-sub">（経営革新等認定支援機関）</span></div>
+                    <div class="str-desc">認定ID: 101722000212<br>国が認定する公的な支援機関として、事業計画の策定や高度な財務・経営支援までトータルソリューションを提供します。</div>
+                </div>
+            </div>
+            
+            <div class="str-banner">
+                グループだから実現できる「助成金×補助金」のプレミアム・ワンストップ対応
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-header">
+                <h2>無料相談・お問い合わせ</h2>
+            </div>
+            
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <h3 class="serif">ネクシオグループ</h3>
+                    <p>助成金・補助金に関するご相談、貴社への適用診断など、専門スタッフが丁寧に対応いたします。下記フォームよりお気軽にお問い合わせください。</p>
+                    <ul class="info-list">
+                        <li><strong>ADDRESS</strong> 静岡県三島市大宮町3-2-3 波多野ビル3階</li>
+                        <li><strong>TEL</strong> 055-976-0246</li>
+                        <li><strong>EMAIL</strong> info@nexio.jp</li>
+                        <li><strong>WEB</strong> www.nexio.jp</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+                    <div id="formPreview" class="form-preview">
+                        選択中のご相談内容：<span id="previewSvcName"></span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>会社名 <span class="req">必須</span></label>
+                            <input type="text" id="cCompany" placeholder="株式会社〇〇">
+                        </div>
+                        <div class="form-group">
+                            <label>お名前 <span class="req">必須</span></label>
+                            <input type="text" id="cName" placeholder="山田 太郎">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>メールアドレス <span class="req">必須</span></label>
+                            <input type="email" id="cEmail" placeholder="info@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>電話番号</label>
+                            <input type="tel" id="cTel" placeholder="03-0000-0000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>従業員数</label>
+                            <select id="cEmp">
+                                <option value="">選択してください</option>
+                                <option value="1〜5名">1〜5名</option>
+                                <option value="6〜20名">6〜20名</option>
+                                <option value="21〜50名">21〜50名</option>
+                                <option value="51〜100名">51〜100名</option>
+                                <option value="101名以上">101名以上</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>ご興味のある助成金・補助金（複数選択可）</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="grant" value="人材確保等支援助成金"> 人材確保等支援助成金</label>
+                                <label><input type="checkbox" name="grant" value="キャリアアップ助成金"> キャリアアップ助成金</label>
+                                <label><input type="checkbox" name="grant" value="65歳超雇用推進助成金"> 65歳超雇用推進助成金</label>
+                                <label><input type="checkbox" name="grant" value="業務改善助成金"> 業務改善助成金</label>
+                                <label><input type="checkbox" name="grant" value="両立支援等助成金"> 両立支援等助成金</label>
+                                <label><input type="checkbox" name="grant" value="働き方改革推進支援助成金"> 働き方改革推進支援助成金</label>
+                                <label><input type="checkbox" name="grant" value="ものづくり・商業・サービス補助金"> ものづくり・商業・サービス補助金</label>
+                                <label><input type="checkbox" name="grant" value="中小企業省力化投資補助金"> 中小企業省力化投資補助金</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>ご質問その他（自由記述欄）</label>
+                            <textarea id="cMsg" placeholder="現在検討中の制度や、抱えている課題についてご自由にお書きください。"></textarea>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-gold btn-submit" onclick="send()">送信内容を確認する</button>
+                    <div id="successMsg" class="success-msg">送信が完了いたしました。担当者より追ってご連絡申し上げます。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="ft-logo serif">ネクシオグループ</div>
+            <div class="ft-corps">社会保険労務士法人キャリアデザイン ｜ 行政書士キャリア法務事務所 ｜ 株式会社ネクシオ ｜ [関連法人名]</div>
+            <div class="ft-c">&copy; 2025 Nexio Group. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const y = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                    window.scrollTo({top: y, behavior: 'smooth'});
+                }
+            });
+        });
+
+        // Sticky Nav styling on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if(window.scrollY > 50) {
+                nav.style.background = 'rgba(8, 17, 30, 0.98)';
+                nav.style.padding = '15px 50px';
+            } else {
+                nav.style.background = 'rgba(8, 17, 30, 0.9)';
+                nav.style.padding = '20px 50px';
+            }
+        });
+
+        function gotoContact(serviceName) {
+            const preview = document.getElementById('formPreview');
+            const span = document.getElementById('previewSvcName');
+            const msg = document.getElementById('cMsg');
+            
+            span.textContent = serviceName;
+            preview.style.display = 'block';
+            
+            // チェックボックスを自動チェック
+            document.querySelectorAll('input[name="grant"]').forEach(cb => {
+                if(serviceName.includes(cb.value)) {
+                    cb.checked = true;
+                }
+            });
+            
+            const target = document.getElementById('contact');
+            const y = target.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({top: y, behavior: 'smooth'});
+        }
+
+        function dlHTML() {
+            const b = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = 'nexio-group-lp.html';
+            a.click();
+        }
+
+
+        async function send() {
+            const company = document.getElementById('cCompany').value.trim();
+            const name = document.getElementById('cName').value.trim();
+            const email = document.getElementById('cEmail').value.trim();
+            const tel = document.getElementById('cTel').value;
+            const emp = document.getElementById('cEmp').value;
+            const msg = document.getElementById('cMsg').value;
+            
+            if(!company || !name || !email) {
+                alert('恐れ入りますが、会社名、お名前、メールアドレスは必須項目となります。');
+                return;
+            }
+
+            const cbs = document.querySelectorAll('input[name="grant"]:checked');
+            const interests = Array.from(cbs).map(cb => cb.value).join('、') || '選択なし';
+
+            const btn = document.querySelector('.btn-submit');
+            btn.innerHTML = "送信処理中...";
+            btn.disabled = true;
+
+            try {
+                // ↓ここにGAS（メール送信用）のウェブアプリURLを貼り付けます
+                const gasFormUrl = "https://script.google.com/macros/s/AKfycbwXgXtrMU0Ml4_MFlVzmRiy-KKWnNfJYhD__jDH6Hk7qV4D2UJGlo_4I0xYbjKN7qyf/exec";
+                
+                // GASのURLが未設定の場合はシミュレーション（動作確認）として1秒待機し成功させます
+                if(gasFormUrl.includes("★")) {
+                    console.log('送信シミュレーション（GAS未設定）', { company, name, email, tel, emp, interests, msg });
+                    await new Promise(r => setTimeout(r, 1000));
+                } else {
+                    // GASへ送信
+                    const params = new URLSearchParams({
+                        company, name, email, tel, emp, interests, msg
+                    });
+                    
+                    const res = await fetch(gasFormUrl, {
+                        method: 'POST',
+                        body: params.toString(),
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+                    });
+                    
+                    if(!res.ok) throw new Error('サーバー通信エラー');
+                    const resData = await res.json();
+                    if(resData.status !== 'success') throw new Error(resData.error || '送信エラー');
+                }
+
+                // 送信成功時のUIリセット
+                document.getElementById('successMsg').style.display = 'block';
+                document.getElementById('cCompany').value = '';
+                document.getElementById('cName').value = '';
+                document.getElementById('cEmail').value = '';
+                document.getElementById('cTel').value = '';
+                document.getElementById('cEmp').value = '';
+                document.getElementById('cMsg').value = '';
+                document.querySelectorAll('input[name="grant"]').forEach(cb => cb.checked = false);
+                document.getElementById('formPreview').style.display = 'none';
+                
+                btn.innerHTML = "送信する";
+                btn.disabled = false;
+                
+                setTimeout(() => {
+                    document.getElementById('successMsg').style.display = 'none';
+                }, 5000);
+
+            } catch (e) {
+                alert('恐れ入りますが、送信に失敗いたしました。\n詳細: ' + e.message);
+                btn.innerHTML = "送信する";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
